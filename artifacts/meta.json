@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0+none",
+  "selected_experiment": "GBM (no resampling)",
+  "backend": "lightgbm",
+  "trained_on": {
+    "rows": 354324,
+    "from": "2017-12-02 00:00:00",
+    "to": "2018-03-12 05:22:52"
+  },
+  "thresholds": {
+    "review": 0.02228592561526792,
+    "block": 0.7103374404335747,
+    "fpr_target_threshold": 0.2248775683745102
+  },
+  "test_metrics": {
+    "pr_auc": 0.47765800650749457,
+    "roc_auc": 0.8901106613741014,
+    "recall@1%FPR": 0.40378937007874016,
+    "precision@top1%": 0.8518204911092294,
+    "review_rate": 0.21238188776374167,
+    "recall_at_policy": 0.8068405511811023,
+    "precision_at_policy": 0.1307207781852974,
+    "cost_inr": 243924.508,
+    "baseline_cost_inr": 609934.336,
+    "savings_inr": 366009.828,
+    "savings_pct": 60.0080707704247,
+    "pr_auc_ci95": [
+      0.46185039460582344,
+      0.49151712206814735
+    ]
+  },
+  "decision_summary_test": {
+    "approve": {
+      "share": 0.7876181122362583,
+      "fraud_precision": 0.008438682490540075
+    },
+    "review": {
+      "share": 0.2027297050157483,
+      "fraud_precision": 0.09609923154026061
+    },
+    "block": {
+      "share": 0.009652182747993362,
+      "fraud_precision": 0.8578947368421053
+    }
+  },
+  "score_psi_train_vs_test": 0.021391322730827826,
+  "leaky_random_split_pr_auc": 0.7238129264570252,
+  "cost_model": {
+    "review_cost": 5.0,
+    "missed_fraud_multiplier": 1.0
+  },
+  "params": {
+    "max_leaves": 91,
+    "learning_rate": 0.021390238110889505,
+    "n_estimators": 408,
+    "min_samples_leaf": 41,
+    "l2": 0.013584553518338744
+  }
+}

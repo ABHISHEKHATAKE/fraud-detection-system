@@ -1,0 +1,53 @@
+# ---------------------------------------------------------------
+# Fraud detection system - single source of truth for experiments
+# ---------------------------------------------------------------
+seed: 42
+
+data:
+  source: ieee               # synthetic | ieee
+  ieee_dir: data/ieee        # folder with train_transaction.csv + train_identity.csv
+  n_cards: 3000              # synthetic only
+  n_days: 150
+  ieee_extra:
+    enabled: true
+    c: true
+    d: true
+    m: true
+    v_max: 50
+    categorical: [card4, card6, R_emaildomain]                # synthetic only
+
+split:                       # strictly chronological: train < valid < test
+  train_frac: 0.60
+  valid_frac: 0.20           # test = remaining 20%
+
+costs:                       # business cost model (currency of the data)
+  review_cost: 5.0           # cost of manually reviewing / challenging one flagged txn
+  missed_fraud_multiplier: 1.0   # loss on a missed fraud = amount * multiplier
+
+policy:
+  fpr_target: 0.01           # report recall at this false-positive rate
+  precision_k_frac: 0.01     # precision@k with k = 1% of transactions
+  block_precision: 0.90      # auto-block only where valid precision >= this
+
+model:
+  backend: lightgbm          # auto | lightgbm | sklearn
+  max_leaves: 31
+  learning_rate: 0.06
+  n_estimators: 300
+  min_samples_leaf: 40
+  l2: 1.0
+  class_weight_power: 0.5    # weight = (neg/pos) ** power
+  undersample_ratio: 10      # negatives kept per positive
+  smote_target_ratio: 0.2    # minority/majority after SMOTE
+  tune_trials: 0             # >0 enables Optuna (pip install optuna)
+
+monitoring:
+  psi_alert: 0.25
+  psi_warn: 0.10
+  label_delay_days: 7        # fraud labels (chargebacks) arrive late -> retraining must respect this
+  retrain_chunk_days: 7
+
+paths:
+  artifacts: artifacts
+  reports: reports
+  raw_data: data/transactions.csv
